@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>LK ArtWork Studio — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1018;--panel:#151a25;--panel2:#1b2230;--line:#293244;--muted:#8994a8;--text:#f4f6fb;--accent:#9b8cff;--accent2:#6c5ce7;--green:#61d6a5;--red:#ff7f8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#242044 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.5px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#b5aaff,#6554d8);display:grid;place-items:center;color:#111322;font-weight:900;font-size:18px;box-shadow:0 8px 28px #7966ff40}.brand small{display:block;color:var(--muted);font:500 11px 'DM Sans';letter-spacing:1.8px;margin-top:2px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(440px,100%);background:#151a25eF;border:1px solid var(--line);border-radius:24px;padding:38px;box-shadow:0 30px 100px #0008;backdrop-filter:blur(18px)}.login-card .brand{margin-bottom:42px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}.login-card h1{font:800 30px Manrope;margin:10px 0 8px;letter-spacing:-1.2px}.sub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 28px}
+.field{display:block;margin:17px 0}.field span{display:block;color:#c4cada;font-size:12px;font-weight:600;margin-bottom:9px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#0f1420;color:var(--text);border-radius:11px;padding:14px 15px;outline:none;transition:.2s}.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #9b8cff20}.primary{width:100%;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(110deg,#b1a5ff,#7666ed);color:#111322;font-weight:800;margin-top:8px}.primary:hover{filter:brightness(1.08)}.notice{font-size:12px;line-height:1.55;color:#c8bfff;background:#9b8cff12;border:1px solid #9b8cff38;padding:12px 14px;border-radius:10px;margin-top:18px}.error{color:var(--red);font-size:13px;margin-top:14px;line-height:1.5}.success{color:var(--green)}
+.app{min-height:100vh}.topbar{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);background:#0e121bdc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}.top-actions{display:flex;align-items:center;gap:18px}.user-pill{border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:#cbd2df;font-size:12px}.ghost{background:transparent;border:1px solid var(--line);color:#dce1ec;border-radius:10px;padding:10px 14px}.ghost:hover{background:var(--panel2)}main{max-width:1160px;margin:0 auto;padding:48px 24px 70px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}.welcome h1{font:800 clamp(27px,4vw,38px) Manrope;letter-spacing:-1.4px;margin:9px 0}.welcome p{color:var(--muted);margin:0;font-size:14px}.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}.stat,.panel{background:linear-gradient(145deg,#171d29,#131822);border:1px solid var(--line);border-radius:17px}.stat{padding:21px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font:800 29px Manrope;margin-top:10px}.panel{padding:24px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel h2{font:700 17px Manrope;margin:0}.muted{color:var(--muted);font-size:12px}.add-row{display:grid;grid-template-columns:1fr 1.5fr auto;gap:10px}.add-row input{min-width:0;background:#0f1420;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none}.add-row input:focus{border-color:var(--accent)}.add-row button{border:0;border-radius:10px;padding:0 18px;background:var(--accent);color:#111322;font-weight:800}.project-list{display:grid;gap:9px}.project{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 15px;background:#101520;border:1px solid #252e3e;border-radius:11px}.project strong{font-size:13px}.project p{font-size:12px;color:var(--muted);margin:5px 0 0}.delete{background:transparent;border:1px solid #56313a;color:#ff9ca5;border-radius:8px;padding:7px 10px;font-size:11px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:11px}.footer{padding:25px;text-align:center;color:#667187;font-size:11px}
+@media(max-width:650px){.login-card{padding:27px}.topbar{height:68px}.topbar .brand small{display:none}.user-pill{display:none}main{padding:34px 16px}.welcome{display:block}.welcome .status{margin-top:16px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.stat label{font-size:10px}.panel{padding:17px}.add-row{grid-template-columns:1fr}.add-row button{padding:12px}.project{align-items:flex-start}}
+</style>
+</head>
+<body>
+<section id="loginView" class="login-wrap">
+ <div class="login-card">
+  <div class="brand"><div class="brand-mark">LK</div><div>LK ArtWork Studio<small>CREATIVE ADMIN SPACE</small></div></div>
+  <div class="eyebrow">Welcome back</div><h1>Admin sign in</h1>
+  <p class="sub">Sign in to manage your studio workspace and projects.</p>
+  <form id="loginForm">
+   <label class="field"><span>Email address</span><input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required></label>
+   <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+   <button class="primary" id="loginButton" type="submit">Sign in to dashboard</button>
+  </form>
+  <div id="loginError" class="error" role="alert"></div>
+  <div id="setupNotice" class="notice hidden">Firebase setup is not complete yet. Add your Firebase web app settings to <b>firebase-config.js</b>, then create the admin account in Firebase Authentication.</div>
+ </div>
+</section>
+<section id="appView" class="app hidden">
+ <header class="topbar">
+  <div class="brand"><div class="brand-mark">LK</div><div>LK ArtWork Studio<small>ADMIN WORKSPACE</small></div></div>
+  <div class="top-actions"><span id="userEmail" class="user-pill"></span><button id="logoutButton" class="ghost">Log out ↗</button></div>
+ </header>
+ <main>
+  <div class="welcome"><div><div class="eyebrow">Studio overview</div><h1>Good to see you.</h1><p>Manage your creative work from one place.</p></div><div class="status"><i class="dot"></i><span id="syncStatus">Connecting to cloud…</span></div></div>
+  <div class="stats">
+   <div class="stat"><label>Total projects</label><strong id="projectCount">—</strong></div>
+   <div class="stat"><label>Workspace</label><strong style="font-size:19px">LK Studio</strong></div>
+   <div class="stat"><label>Cloud sync</label><strong id="cloudStat" style="font-size:19px">Connecting</strong></div>
+  </div>
+  <section class="panel">
+   <div class="panel-head"><h2>Project manager</h2><span class="muted">Synced to your Firebase cloud</span></div>
+   <form id="projectForm" class="add-row">
+    <input id="projectName" maxlength="70" placeholder="Project name" required>
+    <input id="projectDescription" maxlength="180" placeholder="Short description (optional)">
+    <button type="submit">＋ Add project</button>
+   </form>
+   <div style="height:18px"></div><div id="projectList" class="project-list"><div class="empty">Loading your projects…</div></div>
+  </section>
+  <div class="footer">LK ARTWORK STUDIO · DESIGNED FOR YOUR CREATIVE WORKFLOW</div>
+ </main>
+</section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig, adminEmail } from "./firebase-config.js";
+
+const $ = id => document.getElementById(id);
+const loginView=$("loginView"), appView=$("appView");
+const configured = firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_") && firebaseConfig.projectId && !firebaseConfig.projectId.includes("YOUR_");
+if (!configured) $("setupNotice").classList.remove("hidden");
+let auth=null, db=null, unsubscribeProjects=null;
+if (configured) {
+ try {
+  const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
+  onAuthStateChanged(auth, user => {
+   if (user && user.email?.toLowerCase()===adminEmail.toLowerCase() && user.emailVerified) showDashboard(user);
+   else { if(user) signOut(auth); showLogin(); }
+  });
+ } catch(e) { $("loginError").textContent="Firebase could not start. Check firebase-config.js: "+e.message; }
+}
+function showLogin(){loginView.classList.remove("hidden");appView.classList.add("hidden");if(unsubscribeProjects){unsubscribeProjects();unsubscribeProjects=null;}}
+function showDashboard(user){
+ loginView.classList.add("hidden");appView.classList.remove("hidden");$("userEmail").textContent=user.email;
+ if(unsubscribeProjects)unsubscribeProjects();
+ const q=query(collection(db,"projects"),orderBy("createdAt","desc"));
+ unsubscribeProjects=onSnapshot(q,snap=>{
+  $("syncStatus").textContent="Cloud synced";$("cloudStat").textContent="Active";$("projectCount").textContent=snap.size;
+  const list=$("projectList");list.innerHTML="";
+  if(snap.empty){list.innerHTML='<div class="empty">No projects yet. Add your first project above.</div>';return;}
+  snap.forEach(item=>{
+   const data=item.data(), row=document.createElement("div");row.className="project";
+   const info=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("p");
+   title.textContent=data.name||"Untitled project";desc.textContent=data.description||"No description";info.append(title,desc);
+   const del=document.createElement("button");del.className="delete";del.textContent="Delete";
+   del.addEventListener("click",async()=>{if(confirm("Delete this project?"))try{await deleteDoc(doc(db,"projects",item.id));}catch(e){alert("Could not delete: "+e.message);}});
+   row.append(info,del);list.append(row);
+  });
+ },err=>{$("syncStatus").textContent="Sync error";$("cloudStat").textContent="Offline";$("projectList").innerHTML='<div class="empty">Could not load projects. Check your Firestore rules and internet connection.</div>';console.error(err);});
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginError").textContent="";
+ if(!auth){$("loginError").textContent="Firebase is not configured. Follow the setup guide in README.md.";return;}
+ const email=$("email").value.trim(),password=$("password").value;
+ if(email.toLowerCase()!==adminEmail.toLowerCase()){$("loginError").textContent="This account is not authorised as the studio admin.";return;}
+ $("loginButton").disabled=true;$("loginButton").textContent="Signing in…";
+ try{const credential=await signInWithEmailAndPassword(auth,email,password);if(!credential.user.emailVerified){await signOut(auth);$("loginError").textContent="Please verify the admin email address in Firebase before signing in.";}}
+ catch(err){$("loginError").textContent=err.code==="auth/invalid-credential"?"Incorrect email or password.":err.message;}
+ finally{$("loginButton").disabled=false;$("loginButton").textContent="Sign in to dashboard";}
+});
+$("logoutButton").addEventListener("click",()=>auth&&signOut(auth));
+$("projectForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!db)return;
+ const name=$("projectName").value.trim(),description=$("projectDescription").value.trim();if(!name)return;
+ try{await addDoc(collection(db,"projects"),{name,description,createdAt:serverTimestamp()});$("projectForm").reset();}
+ catch(err){alert("Could not save project: "+err.message);}
+});
+</script>
+</body>
+</html>
